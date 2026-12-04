@@ -27,6 +27,9 @@ a{color:inherit}
      • The order here is the order on the website.
 ████████████████████████████████████████████████████████████████ -->
 <script>
+// Replaced a photo but still see the old one? Raise this number, save and push.
+const PHOTO_VERSION = 2;
+
 const PROJECTS = [
   // ───────────── SN101 ─────────────
   {
@@ -164,10 +167,13 @@ const PROJECTS = [
 <style>
 header{display:flex;justify-content:space-between;gap:16px;padding:18px var(--pad);align-items:center}
 header b{font-weight:500;font-size:15px}
+.brand{text-decoration:none;display:flex;align-items:center}
+/* LOGO SIZE: change the height below */
+.brand img{display:block;height:32px;width:auto;max-width:60vw;object-fit:contain}
 nav{display:flex;gap:22px}
 nav a{text-decoration:none;font-size:11px;text-transform:uppercase}
 </style>
-<header><b>ruang ke ruang</b><nav><a href="#studio">Studio</a></nav></header>
+<header><a class="brand" href="./"><img src="logo.png" alt="ruang ke ruang" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><b>ruang ke ruang</b></a><nav><a href="#studio">Studio</a></nav></header>
 
 <style>
 #work{padding:20px var(--pad) 56px}
@@ -216,7 +222,7 @@ h2{font-weight:400;font-size:30px;letter-spacing:-.02em}
 .specs div{padding:9px 18px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .foot{margin-top:auto;display:flex;gap:48px;flex-wrap:wrap}
 .foot strong{display:block;font-weight:400;font-size:17px;margin-top:8px}
-.view{position:relative;background:var(--studio);width:100%;aspect-ratio:var(--r,4/3);overflow:hidden}
+.view{position:relative;width:100%;aspect-ratio:var(--r,4/3);overflow:hidden}
 .track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
 .track::-webkit-scrollbar{display:none}
 .track.drag{scroll-snap-type:none;cursor:grabbing}
@@ -225,9 +231,9 @@ h2{font-weight:400;font-size:30px;letter-spacing:-.02em}
 .arrow:disabled{opacity:0;pointer-events:none}
 #back{left:12px}#fwd{right:12px}
 .pager{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px}
-.pager button{width:28px;height:3px;background:#0003;position:relative}
+.pager button{width:28px;height:3px;background:#fff9;box-shadow:0 0 3px #0008;position:relative}
 .pager button::after{content:"";position:absolute;inset:-10px 0}
-.pager button[aria-current=true]{background:var(--ink)}
+.pager button[aria-current=true]{background:#fff;height:5px}
 @media(min-width:861px){#detail.on{display:flex;flex-direction:column}.top{flex:none}.sheet{flex:1 0 auto;height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:560px;grid-template-rows:minmax(0,1fr)}.info{gap:24px;min-height:0;overflow:auto}.media{container-type:size;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.view{flex:none;width:min(100cqw,calc(100cqh * var(--r,4/3)))}#dTitle{margin-top:3vh}}
 @media(min-width:861px) and (max-width:1200px){.sheet{grid-template-columns:1fr 1.3fr}}
 @media(max-width:860px){.sheet{grid-template-columns:1fr}.media{order:-1}#dTitle{margin-top:0}}
@@ -266,7 +272,7 @@ const P=PROJECTS;
 const $=id=>document.getElementById(id);
 let filter='All',lastFocus,idx=0;
 const slug=p=>p.folder;
-const src=(p,k=1)=>`projects/${p.folder}/${k}.jpg`;
+const src=(p,k=1)=>`projects/${p.folder}/${k}.jpg?v=${typeof PHOTO_VERSION==='undefined'?1:PHOTO_VERSION}`;
 function grid(){$('grid').innerHTML='';P.forEach((p,i)=>{if(filter!=='All'&&p.category!==filter)return;
  const b=document.createElement('button');b.className='card';b.innerHTML=`<div class="pic"><img src="${src(p)}" alt="${p.name}, ${p.type}"></div><h3>${p.name}</h3><span>${p.type} · ${p.address} · ${p.date}</span>`;
  const pic=b.firstChild;b.onpointermove=e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||e.pointerType!=='mouse')return;const r=pic.getBoundingClientRect();pic.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`};
@@ -296,8 +302,8 @@ function route(){
  const n=p.photos||1;
  $('track').innerHTML=Array.from({length:n},(_,k)=>`<img src="${src(p,k+1)}" alt="${p.name}, photo ${k+1} of ${n}" draggable="false">`).join('');
  $('pager').innerHTML='';if(n>1)for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label',`Photo ${k+1}`);b.onclick=()=>slide(k);$('pager').append(b)}
- // frame takes the cover photo's format: 16:9 or 4:3
- const cover=$('track').firstElementChild,fit=()=>{if(cover.isConnected&&cover.naturalWidth)$('view').style.setProperty('--r',cover.naturalWidth/cover.naturalHeight>1.55?'16/9':'4/3')};
+ // frame takes the exact shape of the cover photo (16:9, 4:3 or any other)
+ const cover=$('track').firstElementChild,fit=()=>{if(cover.isConnected&&cover.naturalWidth)$('view').style.setProperty('--r',cover.naturalWidth/cover.naturalHeight)};
  cover.complete?fit():cover.onload=fit;
  $('track').scrollLeft=0;mark();
  $('close').focus({preventScroll:true});

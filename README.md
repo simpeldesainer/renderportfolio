@@ -3,6 +3,7 @@
 ## Folder
     index.html          the website; the project list is at the top of <body>
     projects/sn101/     1.jpg (cover), 2.jpg, 3.jpg, 4.jpg
+    logo.png            your logo (add this yourself)
     .nojekyll           hidden file, keep it
 
 ## Edit
@@ -16,6 +17,14 @@
 - Lowercase `.jpg` only (not `.JPG` or `.jpeg`): GitHub Pages is case-sensitive.
 - 16:9 or 4:3, about 2000 px wide, ideally under 500 KB each.
 - Set `photos:` to the number of files.
+
+## Logo
+Save your logo as `logo.png` (lowercase) next to index.html. A transparent
+background works best. It shows at the top left; without it the studio name
+shows instead. To resize, search for LOGO SIZE in index.html.
+
+## Replaced a photo but the old one still shows
+Raise PHOTO_VERSION at the top of the project list, push, then press Ctrl+F5.
 
 ## Add a project
 Copy one `{ ... },` block, give it a new `folder:` (lowercase, no spaces),
