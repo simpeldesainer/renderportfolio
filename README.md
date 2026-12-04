@@ -1,0 +1,44 @@
+# ruang ke ruang portfolio
+
+## Folder
+    index.html          the website; the project list is at the top of <body>
+    projects/sn101/     1.jpg (cover), 2.jpg, 3.jpg, 4.jpg
+    .nojekyll           hidden file, keep it
+
+## Edit
+1. Open index.html in VS Code or any plain text editor.
+2. Search for EDIT YOUR PROJECTS HERE.
+3. Change name, address, date, description, specs.
+4. Save, then double-click index.html to preview.
+
+## Photos
+- JPEG, named 1.jpg, 2.jpg, 3.jpg ... with no gaps. 1.jpg is the cover.
+- Lowercase `.jpg` only (not `.JPG` or `.jpeg`): GitHub Pages is case-sensitive.
+- 16:9 or 4:3, about 2000 px wide, ideally under 500 KB each.
+- Set `photos:` to the number of files.
+
+## Add a project
+Copy one `{ ... },` block, give it a new `folder:` (lowercase, no spaces),
+and create the matching folder in projects/.
+
+## Publish to GitHub Pages
+Create an empty repository on GitHub (public, if you are on the free plan), then in this folder:
+
+    git init
+    git add .
+    git commit -m "Portfolio"
+    git branch -M main
+    git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+    git push -u origin main
+
+On GitHub: Settings > Pages > Source "Deploy from a branch" > main, / (root) > Save.
+The site appears at https://YOUR-USERNAME.github.io/YOUR-REPO/
+
+Later updates:
+
+    git add .
+    git commit -m "Update projects"
+    git push
+
+Everything on the published site is public, so only add photos and addresses
+your clients are happy to show.

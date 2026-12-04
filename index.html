@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ruang ke ruang — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* white editorial catalogue: type does the hierarchy, the image carries the colour */
+:root{--bg:#fff;--ink:#111;--mute:#8d8d8d;--line:#dcdcdc;--studio:#dedddb;--pad:clamp(16px,2.4vw,36px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 13px/1.6 Inter,Helvetica,Arial,sans-serif;color-scheme:light}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.label{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ████████████████████████████████████████████████████████████████
+     EDIT YOUR PROJECTS HERE
+     • Change only the text between the quotes. Keep the quotes and commas.
+     • description uses backticks ` ` so apostrophes are fine.
+     • New project: copy one whole { ... }, block and add a folder in projects/.
+     • The order here is the order on the website.
+████████████████████████████████████████████████████████████████ -->
+<script>
+const PROJECTS = [
+  // ───────────── SN101 ─────────────
+  {
+    folder:   "sn101",          // photos are in projects/sn101/
+    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    name:     "Senopati SN101",
+    type:     "Apartment living room",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "Senopati, Jakarta",
+    date:     "2026",
+    description: `A compact city apartment opened into one continuous living space. A low walnut credenza and travertine table keep sightlines long, while curved seating softens the rigid tower grid.`,
+    specs: {
+      "Floor area": "128 m²",
+      "Duration":   "14 wks",
+    },
+    scope:    "Interior design & build",
+  },
+  // ───────────── UW102 ─────────────
+  {
+    folder:   "uw102",          // photos are in projects/uw102/
+    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    name:     "Uluwatu UW102",
+    type:     "Private villa",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "Uluwatu, Bali",
+    date:     "2025",
+    description: `Two stacked volumes frame a pool and garden court. The deep roof slab and teak screens shade the glass, letting the house stay open to the breeze through most of the day.`,
+    specs: {
+      "Floor area": "420 m²",
+      "Duration":   "18 mos",
+    },
+    scope:    "Architecture & interior",
+  },
+  // ───────────── MT103 ─────────────
+  {
+    folder:   "mt103",          // photos are in projects/mt103/
+    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    name:     "Menteng MT103",
+    type:     "Restaurant",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "Menteng, Jakarta",
+    date:     "2025",
+    description: `A dining room arranged around a long banquette wall. Low pendant lights give each table its own pool of warmth and keep the room intimate even when full.`,
+    specs: {
+      "Floor area": "260 m²",
+      "Duration":   "20 wks",
+    },
+    scope:    "Interior design & build",
+  },
+  // ───────────── CG104 ─────────────
+  {
+    folder:   "cg104",          // photos are in projects/cg104/
+    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    name:     "Canggu CG104",
+    type:     "Café",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "Canggu, Bali",
+    date:     "2024",
+    description: `A narrow shophouse turned café, organised by a single tiled counter. Pale timber and open shelving make a small footprint read as light and generous.`,
+    specs: {
+      "Floor area": "86 m²",
+      "Duration":   "10 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── UB105 ─────────────
+  {
+    folder:   "ub105",          // photos are in projects/ub105/
+    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    name:     "Ubud UB105",
+    type:     "Courtyard house",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "Ubud, Bali",
+    date:     "2024",
+    description: `Three pavilions gather around a planted courtyard with a mature tree at its centre. Every room has two open sides, so cross-ventilation does the work of cooling.`,
+    specs: {
+      "Floor area": "310 m²",
+      "Duration":   "15 mos",
+    },
+    scope:    "Architecture",
+  },
+  // ───────────── KM106 ─────────────
+  {
+    folder:   "km106",          // photos are in projects/km106/
+    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    name:     "Kemang KM106",
+    type:     "Hotel suite",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "Kemang, Jakarta",
+    date:     "2026",
+    description: `A calm suite built on a single warm tone. A full-width headboard wall hides storage and lighting, leaving the floor clear around the bed.`,
+    specs: {
+      "Floor area": "54 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── SC107 ─────────────
+  {
+    folder:   "sc107",          // photos are in projects/sc107/
+    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    name:     "SCBD SC107",
+    type:     "Creative office",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "SCBD, Jakarta",
+    date:     "2023",
+    description: `A flexible workplace with shared tables at its heart and quiet edges for focus. Felt and open shelving manage sound without closing the plan into rooms.`,
+    specs: {
+      "Floor area": "540 m²",
+      "Duration":   "16 wks",
+    },
+    scope:    "Interior design & build",
+  },
+  // ───────────── SM108 ─────────────
+  {
+    folder:   "sm108",          // photos are in projects/sm108/
+    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    name:     "Seminyak SM108",
+    type:     "Retail pavilion",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "Seminyak, Bali",
+    date:     "2023",
+    description: `A freestanding store with a floating roof and a slatted timber face. Goods are shown on low plinths, visible from the street through the open front.`,
+    specs: {
+      "Floor area": "180 m²",
+      "Duration":   "9 mos",
+    },
+    scope:    "Architecture & interior",
+  },
+];
+</script>
+<!-- ███████████████████  END OF PROJECT LIST  ███████████████████ -->
+
+<!-- Studio name (header) -->
+<style>
+header{display:flex;justify-content:space-between;gap:16px;padding:18px var(--pad);align-items:center}
+header b{font-weight:500;font-size:15px}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-size:11px;text-transform:uppercase}
+</style>
+<header><b>ruang ke ruang</b><nav><a href="#studio">Studio</a></nav></header>
+
+<style>
+#work{padding:20px var(--pad) 56px}
+.bar{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+h2{font-weight:400;font-size:30px;letter-spacing:-.02em}
+.filters{display:flex;gap:18px}
+.filters button{font-size:11px;text-transform:uppercase;color:var(--mute);padding:4px 0}
+.filters button[aria-pressed=true]{color:var(--ink);border-bottom:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px var(--pad);margin-top:28px}
+.card{text-align:left;perspective:900px}
+.card .pic{aspect-ratio:4/3;background:var(--studio);transition:transform .25s ease-out;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font-weight:400;font-size:17px;margin-top:12px;text-transform:uppercase}
+.card span{color:var(--mute);font-size:12px}
+</style>
+<section id="work">
+  <div class="bar"><div><h2>Selected Work</h2><span class="label">Sample projects</span><!-- delete this label once your real projects are in --></div><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+#studio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding:48px var(--pad) 72px;border-top:1px solid var(--line)}
+#studio p{margin-top:12px;max-width:38ch}
+</style>
+<!-- Studio text, services and offices (footer) -->
+<footer id="studio">
+  <div><div class="label">Studio</div><p>ruang ke ruang is an interior design studio working between Jakarta and Bali.</p></div>
+  <div><div class="label">Services</div><p>Interior design<br>Architectural design<br>Design &amp; build<br>Furniture and styling</p></div>
+  <div><div class="label">Offices</div><p>Jakarta<br>Bali</p></div>
+</footer>
+
+<style>
+#detail{position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;display:none}
+#detail.on{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad)}
+.top .label{display:flex;gap:14px;align-items:center}
+#close{font-size:10px;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
+#close i{font-style:normal;font-size:30px;line-height:1;color:var(--ink);font-weight:300}
+.sheet{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--pad);padding:0 var(--pad) var(--pad);min-height:calc(100% - 56px)}
+.info{display:flex;flex-direction:column;gap:36px}
+#dTitle{font-weight:400;font-size:clamp(32px,4.2vw,62px);line-height:1.05;letter-spacing:-.015em;text-transform:uppercase;margin-top:6vh}
+#dType{color:var(--mute);margin-top:8px}
+.cols{max-width:380px}
+#dDesc{margin-top:18px}
+.specs{display:inline-flex;flex-wrap:wrap;margin-top:30px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.specs div{padding:9px 18px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.foot{margin-top:auto;display:flex;gap:48px;flex-wrap:wrap}
+.foot strong{display:block;font-weight:400;font-size:17px;margin-top:8px}
+.view{position:relative;background:var(--studio);width:100%;aspect-ratio:var(--r,4/3);overflow:hidden}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{scroll-snap-type:none;cursor:grabbing}
+.track img{flex:0 0 100%;min-width:0;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;user-select:none}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;background:#fffc;font-size:16px}
+.arrow:disabled{opacity:0;pointer-events:none}
+#back{left:12px}#fwd{right:12px}
+.pager{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px}
+.pager button{width:28px;height:3px;background:#0003;position:relative}
+.pager button::after{content:"";position:absolute;inset:-10px 0}
+.pager button[aria-current=true]{background:var(--ink)}
+@media(min-width:861px){#detail.on{display:flex;flex-direction:column}.top{flex:none}.sheet{flex:1 0 auto;height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:560px;grid-template-rows:minmax(0,1fr)}.info{gap:24px;min-height:0;overflow:auto}.media{container-type:size;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.view{flex:none;width:min(100cqw,calc(100cqh * var(--r,4/3)))}#dTitle{margin-top:3vh}}
+@media(min-width:861px) and (max-width:1200px){.sheet{grid-template-columns:1fr 1.3fr}}
+@media(max-width:860px){.sheet{grid-template-columns:1fr}.media{order:-1}#dTitle{margin-top:0}}
+</style>
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="top">
+    <div class="label"><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div>
+    <button id="close">Close <i>×</i></button>
+  </div>
+  <div class="sheet">
+    <div class="info">
+      <div><h2 id="dTitle"></h2><div id="dType"></div></div>
+      <div class="cols">
+        <div>
+          <div class="label">Description</div><p id="dDesc"></p>
+          <div class="specs" id="dSpecs"></div>
+        </div>
+      </div>
+      <div class="foot" id="dFoot"></div>
+    </div>
+    <div class="media">
+    <div class="view" id="view" aria-roledescription="carousel">
+      <div class="track" id="track"></div>
+      <button class="arrow" id="back" aria-label="Previous photo">←</button>
+      <button class="arrow" id="fwd" aria-label="Next photo">→</button>
+      <div class="pager" id="pager"></div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- page (no need to edit below) ----
+if(typeof PROJECTS==='undefined'){document.getElementById('grid').textContent='The project list has a typing error. Check for a missing quote, comma or bracket in the PROJECTS block.';throw new Error('PROJECTS not loaded')}
+const P=PROJECTS;
+const $=id=>document.getElementById(id);
+let filter='All',lastFocus,idx=0;
+const slug=p=>p.folder;
+const src=(p,k=1)=>`projects/${p.folder}/${k}.jpg`;
+function grid(){$('grid').innerHTML='';P.forEach((p,i)=>{if(filter!=='All'&&p.category!==filter)return;
+ const b=document.createElement('button');b.className='card';b.innerHTML=`<div class="pic"><img src="${src(p)}" alt="${p.name}, ${p.type}"></div><h3>${p.name}</h3><span>${p.type} · ${p.address} · ${p.date}</span>`;
+ const pic=b.firstChild;b.onpointermove=e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||e.pointerType!=='mouse')return;const r=pic.getBoundingClientRect();pic.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`};
+ b.onpointerleave=()=>pic.style.transform='';b.onclick=()=>go(i);$('grid').append(b)})}
+function pills(el,list,cur,fn){el.innerHTML='';list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.onclick=()=>fn(n);el.append(b)})}
+function setFilter(n){filter=n;pills($('filters'),['All','Interior','Architecture'],n,setFilter);grid()}
+const go=i=>{location.hash=slug(P[(i+P.length)%P.length])};
+const track=$('track');
+const at=()=>Math.round(track.scrollLeft/(track.clientWidth||1));
+const slide=k=>track.scrollTo({left:k*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function mark(){const k=at(),n=track.children.length;[...$('pager').children].forEach((b,i)=>b.setAttribute('aria-current',i===k));$('back').disabled=k<=0;$('fwd').disabled=k>=n-1}
+track.addEventListener('scroll',mark);
+$('back').onclick=()=>slide(at()-1);$('fwd').onclick=()=>slide(at()+1);
+// mouse drag (touch swipes natively)
+let drag=null;
+track.onpointerdown=e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,l:track.scrollLeft,k:at()};track.setPointerCapture(e.pointerId);track.classList.add('drag')};
+track.onpointermove=e=>{if(drag)track.scrollLeft=drag.l-(e.clientX-drag.x)};
+track.onpointerup=track.onpointercancel=e=>{if(!drag)return;const d=e.clientX-drag.x,k=drag.k+(d<-50?1:d>50?-1:0);drag=null;track.classList.remove('drag');slide(Math.max(0,Math.min(track.children.length-1,k)))};
+function route(){
+ const i=P.findIndex(p=>'#'+slug(p)===location.hash),d=$('detail');
+ if(i<0){if(d.classList.contains('on')){d.classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})} return}
+ const p=P[i];idx=i;if(!d.classList.contains('on'))lastFocus=document.activeElement;
+ d.classList.add('on');d.scrollTop=0;document.body.style.overflow='hidden';
+ $('count').textContent=`${i+1} | ${P.length}`;$('dTitle').textContent=p.name;$('dType').textContent=`${p.type}, ${p.address}`;$('dDesc').textContent=p.description;
+ $('dSpecs').innerHTML=[...Object.entries(p.specs||{}),['Completed',p.date]].map(a=>`<div><span class="label">${a[0]}</span><br>${a[1]}</div>`).join('');
+ $('dFoot').innerHTML=[['Scope',p.scope],['Category',p.category],['Address',p.address]].map(a=>`<div><span class="label">${a[0]}</span><strong>${a[1]}</strong></div>`).join('');
+ const n=p.photos||1;
+ $('track').innerHTML=Array.from({length:n},(_,k)=>`<img src="${src(p,k+1)}" alt="${p.name}, photo ${k+1} of ${n}" draggable="false">`).join('');
+ $('pager').innerHTML='';if(n>1)for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label',`Photo ${k+1}`);b.onclick=()=>slide(k);$('pager').append(b)}
+ // frame takes the cover photo's format: 16:9 or 4:3
+ const cover=$('track').firstElementChild,fit=()=>{if(cover.isConnected&&cover.naturalWidth)$('view').style.setProperty('--r',cover.naturalWidth/cover.naturalHeight>1.55?'16/9':'4/3')};
+ cover.complete?fit():cover.onload=fit;
+ $('track').scrollLeft=0;mark();
+ $('close').focus({preventScroll:true});
+}
+$('close').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route()};
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
+addEventListener('keydown',e=>{if(!$('detail').classList.contains('on'))return;if(e.key==='Escape')$('close').click();if(e.key==='ArrowLeft'){e.preventDefault();slide(at()-1)}if(e.key==='ArrowRight'){e.preventDefault();slide(at()+1)}});
+addEventListener('hashchange',route);
+addEventListener('resize',()=>{if($('detail').classList.contains('on')){track.scrollLeft=0;mark()}});
+setFilter('All');route();
+</script>
+</body>
+</html>
