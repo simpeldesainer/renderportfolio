@@ -39,7 +39,7 @@ const PROJECTS = [
   // ───────────── PROJECT 1 ─────────────
   {
     folder:   "project1",          // photos are in projects/project1/
-    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    photos:   4,                // how many: 1, 2, 3 ... (.jpg or .png)
     name:     "Project 1",
     type:     "Apartment living room",
     category: "Interior",       // "Interior" or "Architecture"
@@ -55,7 +55,7 @@ const PROJECTS = [
   // ───────────── PROJECT 2 ─────────────
   {
     folder:   "project2",          // photos are in projects/project2/
-    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    photos:   4,                // how many: 1, 2, 3 ... (.jpg or .png)
     name:     "Project 2",
     type:     "Private villa",
     category: "Architecture",       // "Interior" or "Architecture"
@@ -71,7 +71,7 @@ const PROJECTS = [
   // ───────────── PROJECT 3 ─────────────
   {
     folder:   "project3",          // photos are in projects/project3/
-    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    photos:   4,                // how many: 1, 2, 3 ... (.jpg or .png)
     name:     "Project 3",
     type:     "Restaurant",
     category: "Interior",       // "Interior" or "Architecture"
@@ -87,7 +87,7 @@ const PROJECTS = [
   // ───────────── PROJECT 4 ─────────────
   {
     folder:   "project4",          // photos are in projects/project4/
-    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    photos:   4,                // how many: 1, 2, 3 ... (.jpg or .png)
     name:     "Project 4",
     type:     "Café",
     category: "Interior",       // "Interior" or "Architecture"
@@ -103,7 +103,7 @@ const PROJECTS = [
   // ───────────── PROJECT 5 ─────────────
   {
     folder:   "project5",          // photos are in projects/project5/
-    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    photos:   4,                // how many: 1, 2, 3 ... (.jpg or .png)
     name:     "Project 5",
     type:     "Courtyard house",
     category: "Architecture",       // "Interior" or "Architecture"
@@ -119,7 +119,7 @@ const PROJECTS = [
   // ───────────── PROJECT 6 ─────────────
   {
     folder:   "project6",          // photos are in projects/project6/
-    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    photos:   4,                // how many: 1, 2, 3 ... (.jpg or .png)
     name:     "Project 6",
     type:     "Hotel suite",
     category: "Interior",       // "Interior" or "Architecture"
@@ -135,7 +135,7 @@ const PROJECTS = [
   // ───────────── PROJECT 7 ─────────────
   {
     folder:   "project7",          // photos are in projects/project7/
-    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    photos:   4,                // how many: 1, 2, 3 ... (.jpg or .png)
     name:     "Project 7",
     type:     "Creative office",
     category: "Interior",       // "Interior" or "Architecture"
@@ -151,7 +151,7 @@ const PROJECTS = [
   // ───────────── PROJECT 8 ─────────────
   {
     folder:   "project8",          // photos are in projects/project8/
-    photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
+    photos:   4,                // how many: 1, 2, 3 ... (.jpg or .png)
     name:     "Project 8",
     type:     "Retail pavilion",
     category: "Architecture",       // "Interior" or "Architecture"
@@ -281,6 +281,11 @@ let filter='All',lastFocus,idx=0;
 const slug=p=>p.folder;
 const src=(p,k=1)=>`projects/${p.folder}/${k}.jpg?v=${typeof PHOTO_VERSION==='undefined'?1:PHOTO_VERSION}`;
 const SHARES=[[36.5,63.5],[68,32]]; // width of left/right photo, row 1 then row 2
+// photos can be .jpg or .png: if one name is missing, the next is tried
+const TYPES=['jpg','png','jpeg','JPG','PNG','JPEG'];
+document.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG')return;
+ const m=(img.getAttribute('src')||'').match(/^(projects\/.+)\.(\w+)(\?.*)?$/);if(!m)return;
+ const next=TYPES[TYPES.indexOf(m[2])+1];if(next)img.src=`${m[1]}.${next}${m[3]||''}`},true);
 function grid(){$('grid').innerHTML='';
  const list=P.map((p,i)=>[p,i]).filter(([p])=>filter==='All'||p.category===filter);
  list.forEach(([p,i],n)=>{const row=Math.floor(n/2),alone=n===list.length-1&&n%2===0;
@@ -317,7 +322,7 @@ function route(){
  $('pager').innerHTML='';if(n>1)for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label',`Photo ${k+1}`);b.onclick=()=>slide(k);$('pager').append(b)}
  // frame takes the exact shape of the cover photo (16:9, 4:3 or any other)
  const cover=$('track').firstElementChild,fit=()=>{if(cover.isConnected&&cover.naturalWidth)$('view').style.setProperty('--r',cover.naturalWidth/cover.naturalHeight)};
- cover.complete?fit():cover.onload=fit;
+ cover.addEventListener('load',fit);if(cover.complete)fit();
  $('track').scrollLeft=0;mark();
  $('close').focus({preventScroll:true});
 }
