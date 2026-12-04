@@ -28,14 +28,19 @@ a{color:inherit}
 ████████████████████████████████████████████████████████████████ -->
 <script>
 // Replaced a photo but still see the old one? Raise this number, save and push.
-const PHOTO_VERSION = 2;
+const PHOTO_VERSION = 3;
 
+// CONTACT US link in the menu. Leave "" to hide it.
+// WhatsApp: "https://wa.me/62XXXXXXXXXXX"   Email: "mailto:you@yourdomain.com"
+const CONTACT_LINK = "";
+
+// Optional per project:  client: "Client or firm name",  (2nd line on the photo; shows type if missing)
 const PROJECTS = [
-  // ───────────── SN101 ─────────────
+  // ───────────── PROJECT 1 ─────────────
   {
-    folder:   "sn101",          // photos are in projects/sn101/
+    folder:   "project1",          // photos are in projects/project1/
     photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
-    name:     "Senopati SN101",
+    name:     "Project 1",
     type:     "Apartment living room",
     category: "Interior",       // "Interior" or "Architecture"
     address:  "Senopati, Jakarta",
@@ -47,11 +52,11 @@ const PROJECTS = [
     },
     scope:    "Interior design & build",
   },
-  // ───────────── UW102 ─────────────
+  // ───────────── PROJECT 2 ─────────────
   {
-    folder:   "uw102",          // photos are in projects/uw102/
+    folder:   "project2",          // photos are in projects/project2/
     photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
-    name:     "Uluwatu UW102",
+    name:     "Project 2",
     type:     "Private villa",
     category: "Architecture",       // "Interior" or "Architecture"
     address:  "Uluwatu, Bali",
@@ -63,11 +68,11 @@ const PROJECTS = [
     },
     scope:    "Architecture & interior",
   },
-  // ───────────── MT103 ─────────────
+  // ───────────── PROJECT 3 ─────────────
   {
-    folder:   "mt103",          // photos are in projects/mt103/
+    folder:   "project3",          // photos are in projects/project3/
     photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
-    name:     "Menteng MT103",
+    name:     "Project 3",
     type:     "Restaurant",
     category: "Interior",       // "Interior" or "Architecture"
     address:  "Menteng, Jakarta",
@@ -79,11 +84,11 @@ const PROJECTS = [
     },
     scope:    "Interior design & build",
   },
-  // ───────────── CG104 ─────────────
+  // ───────────── PROJECT 4 ─────────────
   {
-    folder:   "cg104",          // photos are in projects/cg104/
+    folder:   "project4",          // photos are in projects/project4/
     photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
-    name:     "Canggu CG104",
+    name:     "Project 4",
     type:     "Café",
     category: "Interior",       // "Interior" or "Architecture"
     address:  "Canggu, Bali",
@@ -95,11 +100,11 @@ const PROJECTS = [
     },
     scope:    "Interior design",
   },
-  // ───────────── UB105 ─────────────
+  // ───────────── PROJECT 5 ─────────────
   {
-    folder:   "ub105",          // photos are in projects/ub105/
+    folder:   "project5",          // photos are in projects/project5/
     photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
-    name:     "Ubud UB105",
+    name:     "Project 5",
     type:     "Courtyard house",
     category: "Architecture",       // "Interior" or "Architecture"
     address:  "Ubud, Bali",
@@ -111,11 +116,11 @@ const PROJECTS = [
     },
     scope:    "Architecture",
   },
-  // ───────────── KM106 ─────────────
+  // ───────────── PROJECT 6 ─────────────
   {
-    folder:   "km106",          // photos are in projects/km106/
+    folder:   "project6",          // photos are in projects/project6/
     photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
-    name:     "Kemang KM106",
+    name:     "Project 6",
     type:     "Hotel suite",
     category: "Interior",       // "Interior" or "Architecture"
     address:  "Kemang, Jakarta",
@@ -127,11 +132,11 @@ const PROJECTS = [
     },
     scope:    "Interior design",
   },
-  // ───────────── SC107 ─────────────
+  // ───────────── PROJECT 7 ─────────────
   {
-    folder:   "sc107",          // photos are in projects/sc107/
+    folder:   "project7",          // photos are in projects/project7/
     photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
-    name:     "SCBD SC107",
+    name:     "Project 7",
     type:     "Creative office",
     category: "Interior",       // "Interior" or "Architecture"
     address:  "SCBD, Jakarta",
@@ -143,11 +148,11 @@ const PROJECTS = [
     },
     scope:    "Interior design & build",
   },
-  // ───────────── SM108 ─────────────
+  // ───────────── PROJECT 8 ─────────────
   {
-    folder:   "sm108",          // photos are in projects/sm108/
+    folder:   "project8",          // photos are in projects/project8/
     photos:   4,                // how many: 1.jpg, 2.jpg, 3.jpg ...
-    name:     "Seminyak SM108",
+    name:     "Project 8",
     type:     "Retail pavilion",
     category: "Architecture",       // "Interior" or "Architecture"
     address:  "Seminyak, Bali",
@@ -165,34 +170,36 @@ const PROJECTS = [
 
 <!-- Studio name (header) -->
 <style>
-header{display:flex;justify-content:space-between;gap:16px;padding:18px var(--pad);align-items:center}
-header b{font-weight:500;font-size:15px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 32px;padding:0 clamp(16px,2vw,38px);min-height:106px}
 .brand{text-decoration:none;display:flex;align-items:center}
+.brand b{font-weight:600;font-size:clamp(24px,3vw,44px);letter-spacing:-.03em;line-height:1}
 /* LOGO SIZE: change the height below */
-.brand img{display:block;height:32px;width:auto;max-width:60vw;object-fit:contain}
-nav{display:flex;gap:22px}
-nav a{text-decoration:none;font-size:11px;text-transform:uppercase}
+.brand img{display:block;height:52px;width:auto;max-width:60vw;object-fit:contain}
+nav{display:flex;flex-wrap:wrap;gap:8px clamp(18px,2.2vw,40px);align-items:center}
+nav a,nav button{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
+nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
+.filters{display:contents}
+@media(max-width:700px){header{padding-top:16px;padding-bottom:12px;min-height:0}.brand img{height:38px}nav a,nav button{font-size:11px}}
 </style>
-<header><a class="brand" href="./"><img src="logo.png" alt="ruang ke ruang" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><b>ruang ke ruang</b></a><nav><a href="#studio">Studio</a></nav></header>
+<header><a class="brand" href="./"><img src="logo.png" alt="ruang ke ruang" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><b>ruang ke ruang</b></a><nav><div class="filters" id="filters"></div><a href="#studio">Studio</a><a id="contact" hidden target="_blank" rel="noopener">Contact us</a></nav></header>
 
 <style>
-#work{padding:20px var(--pad) 56px}
-.bar{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
-h2{font-weight:400;font-size:30px;letter-spacing:-.02em}
-.filters{display:flex;gap:18px}
-.filters button{font-size:11px;text-transform:uppercase;color:var(--mute);padding:4px 0}
-.filters button[aria-pressed=true]{color:var(--ink);border-bottom:1px solid var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px var(--pad);margin-top:28px}
-.card{text-align:left;perspective:900px}
-.card .pic{aspect-ratio:4/3;background:var(--studio);transition:transform .25s ease-out;overflow:hidden}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card h3{font-weight:400;font-size:17px;margin-top:12px;text-transform:uppercase}
-.card span{color:var(--mute);font-size:12px}
+/* photo mosaic: rows of two, wide and narrow alternating, thin white gutters */
+#grid{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+.card{position:relative;flex:1 1 0;height:clamp(300px,40vw,820px);overflow:hidden;text-align:left;color:#fff;background:#d9d8d6;min-width:0}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
+.card:hover img,.card:focus-visible img{transform:scale(1.03)}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.card::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000a)}
+.cap{position:absolute;z-index:1;left:clamp(14px,1.5vw,28px);right:14px;bottom:clamp(14px,1.8vw,30px);font-size:clamp(12px,.9vw,15px);line-height:1.35;text-transform:uppercase;text-shadow:0 1px 3px #0008}
+.cap i{display:block;width:11px;height:11px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%);margin-bottom:12px}
+.cap strong{display:block;font-weight:600}
+.cap span{display:block}
+@media(max-width:700px){.card{flex:0 0 100%!important;height:auto;aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.card:hover img{transform:none}}
+.msg{padding:24px}
 </style>
-<section id="work">
-  <div class="bar"><div><h2>Selected Work</h2><span class="label">Sample projects</span><!-- delete this label once your real projects are in --></div><div class="filters" id="filters"></div></div>
-  <div class="grid" id="grid"></div>
-</section>
+<main id="grid"></main>
 
 <style>
 #studio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding:48px var(--pad) 72px;border-top:1px solid var(--line)}
@@ -273,12 +280,18 @@ const $=id=>document.getElementById(id);
 let filter='All',lastFocus,idx=0;
 const slug=p=>p.folder;
 const src=(p,k=1)=>`projects/${p.folder}/${k}.jpg?v=${typeof PHOTO_VERSION==='undefined'?1:PHOTO_VERSION}`;
-function grid(){$('grid').innerHTML='';P.forEach((p,i)=>{if(filter!=='All'&&p.category!==filter)return;
- const b=document.createElement('button');b.className='card';b.innerHTML=`<div class="pic"><img src="${src(p)}" alt="${p.name}, ${p.type}"></div><h3>${p.name}</h3><span>${p.type} · ${p.address} · ${p.date}</span>`;
- const pic=b.firstChild;b.onpointermove=e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||e.pointerType!=='mouse')return;const r=pic.getBoundingClientRect();pic.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`};
- b.onpointerleave=()=>pic.style.transform='';b.onclick=()=>go(i);$('grid').append(b)})}
+const SHARES=[[36.5,63.5],[68,32]]; // width of left/right photo, row 1 then row 2
+function grid(){$('grid').innerHTML='';
+ const list=P.map((p,i)=>[p,i]).filter(([p])=>filter==='All'||p.category===filter);
+ list.forEach(([p,i],n)=>{const row=Math.floor(n/2),alone=n===list.length-1&&n%2===0;
+  const b=document.createElement('button');b.className='card';
+  const share=alone?100:SHARES[row%2][n%2];
+  b.style.flex=`${share} 1 calc(${share}% - 5px)`;
+  b.innerHTML=`<img src="${src(p)}" alt="" loading="lazy"><div class="cap"><i></i><strong>${p.name}</strong><span>${p.client||p.type}</span><span>${p.address}</span></div>`;
+  b.onclick=()=>go(i);$('grid').append(b)})}
 function pills(el,list,cur,fn){el.innerHTML='';list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.onclick=()=>fn(n);el.append(b)})}
-function setFilter(n){filter=n;pills($('filters'),['All','Interior','Architecture'],n,setFilter);grid()}
+function setFilter(n){filter=n;pills($('filters'),['All','Interior','Architecture'],n,v=>{setFilter(v);scrollTo(0,0)});grid()}
+if(typeof CONTACT_LINK!=='undefined'&&CONTACT_LINK){$('contact').href=CONTACT_LINK;$('contact').hidden=false}
 const go=i=>{location.hash=slug(P[(i+P.length)%P.length])};
 const track=$('track');
 const at=()=>Math.round(track.scrollLeft/(track.clientWidth||1));

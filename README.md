@@ -2,7 +2,7 @@
 
 ## Folder
     index.html          the website; the project list is at the top of <body>
-    projects/sn101/     1.jpg (cover), 2.jpg, 3.jpg, 4.jpg
+    projects/project1/  1.jpg (cover), 2.jpg, 3.jpg, 4.jpg
     logo.png            your logo (add this yourself)
     .nojekyll           hidden file, keep it
 
@@ -25,6 +25,12 @@ shows instead. To resize, search for LOGO SIZE in index.html.
 
 ## Replaced a photo but the old one still shows
 Raise PHOTO_VERSION at the top of the project list, push, then press Ctrl+F5.
+
+## Main page
+- Two photos per row; wide and narrow alternate. Order of blocks = order on page.
+- `1.jpg` is cropped to fill its tile, so keep the subject centred. Use about 2400 px wide.
+- Captions: name, client (or type), address.
+- Menu "Contact us" appears when CONTACT_LINK is filled in.
 
 ## Add a project
 Copy one `{ ... },` block, give it a new `folder:` (lowercase, no spaces),
