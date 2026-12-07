@@ -16,7 +16,7 @@
 - JPEG, named 1.jpg, 2.jpg, 3.jpg ... with no gaps. 1.jpg is the cover.
 - Lowercase `.jpg` only (not `.JPG` or `.jpeg`): GitHub Pages is case-sensitive.
 - 16:9 or 4:3, about 2000 px wide, ideally under 500 KB each.
-- Set `photos:` to the number of files.
+- No count needed: the site finds 1, 2, 3 ... by itself and stops at the first missing number.
 
 ## Logo
 Save your logo as `logo.png` (lowercase) next to index.html. A transparent
