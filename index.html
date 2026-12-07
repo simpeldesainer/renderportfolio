@@ -30,7 +30,21 @@ a{color:inherit}
 ████████████████████████████████████████████████████████████████ -->
 <script>
 // Replaced a photo but still see the old one? Raise this number, save and push.
-const PHOTO_VERSION = 4;
+const PHOTO_VERSION = 5;
+
+// WATERMARK on every photo (homepage tiles and project sliders).
+// Text, or your own image: save a transparent PNG as watermark.png next to index.html.
+// position: "bottom-right", "bottom-left", "top-right", "top-left" or "center"
+const WATERMARK = {
+  on:       true,              // false = no watermark
+  text:     "STUDIO NAME",     // used when there is no watermark.png
+  image:    "watermark.png",   // "" = always use the text
+  position: "bottom-right",
+  opacity:  0.65,
+  textSize: 2.2,               // text size, % of photo width
+  imageSize: 14,               // image width, % of photo width
+  blockRightClick: true,       // stops right-click save on photos (not a real protection)
+};
 
 // CONTACT US link in the menu. Leave "" to hide it.
 // WhatsApp: "https://wa.me/62XXXXXXXXXXX"   Email: "mailto:you@yourdomain.com"
@@ -381,8 +395,8 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 /* photo mosaic: rows of two, wide and narrow alternating, thin white gutters */
 #grid{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
 .card{position:relative;flex:1 1 0;height:clamp(300px,40vw,820px);overflow:hidden;text-align:left;color:#fff;background:#d9d8d6;min-width:0}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
-.card:hover img,.card:focus-visible img{transform:scale(1.03)}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
+.card:hover>img,.card:focus-visible>img{transform:scale(1.03)}
 .card:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .card::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000a)}
 .cap{position:absolute;z-index:1;left:clamp(14px,1.5vw,28px);right:14px;bottom:clamp(14px,1.8vw,30px);font-size:clamp(12px,.9vw,15px);line-height:1.35;text-transform:uppercase;text-shadow:0 1px 3px #0008}
@@ -390,7 +404,15 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .cap strong{display:block;font-weight:600}
 .cap span{display:block}
 @media(max-width:700px){.card{flex:0 0 100%!important;height:auto;aspect-ratio:4/3}}
-@media(prefers-reduced-motion:reduce){.card:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.card:hover>img{transform:none}}
+.wmbox{position:absolute;pointer-events:none;container-type:size;display:flex;padding:3cqmin;z-index:2}
+.wmbox.bottom-right{align-items:flex-end;justify-content:flex-end}.wmbox.bottom-left{align-items:flex-end;justify-content:flex-start}
+.wmbox.top-right{align-items:flex-start;justify-content:flex-end}.wmbox.top-left{align-items:flex-start;justify-content:flex-start}
+.wmbox.center{align-items:center;justify-content:center}
+.wm{color:#fff;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 4px #0007;line-height:1;opacity:var(--wmo,.65);user-select:none}
+.wm.pic{display:block;height:auto;max-width:90cqw;filter:drop-shadow(0 1px 3px #0006)}
+.card .wmbox{inset:0}
+.card:hover .wmbox{opacity:1}
 .msg{padding:24px}
 </style>
 <main id="grid"></main>
@@ -427,7 +449,8 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
 .track::-webkit-scrollbar{display:none}
 .track.drag{scroll-snap-type:none;cursor:grabbing}
-.track img{flex:0 0 100%;min-width:0;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;user-select:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;position:relative;scroll-snap-align:start}
+.slide>img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
 .arrow{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;background:#fffc;font-size:16px}
 .arrow:disabled{opacity:0;pointer-events:none}
 #back{left:12px}#fwd{right:12px}
@@ -474,6 +497,17 @@ const $=id=>document.getElementById(id);
 let filter='All',lastFocus,idx=0;
 const slug=p=>p.folder;
 const src=(p,k=1)=>`projects/${p.folder}/${k}.jpg?v=${typeof PHOTO_VERSION==='undefined'?1:PHOTO_VERSION}`;
+function wmbox(){const W=typeof WATERMARK==='undefined'?null:WATERMARK;if(!W||!W.on)return'';
+ const t=`<span class="wm" style="font-size:${W.textSize}cqw;--wmo:${W.opacity}">${W.text||''}</span>`;
+ const inner=W.image?`<img class="wm pic" src="${W.image}?v=${typeof PHOTO_VERSION==='undefined'?1:PHOTO_VERSION}" alt="" draggable="false" style="width:${W.imageSize}cqw;--wmo:${W.opacity}" onerror="this.outerHTML=this.parentNode.dataset.t">`:t;
+ return `<div class="wmbox ${W.position}" data-t='${t.replace(/'/g,"&#39;")}'>${inner}</div>`}
+// slider: put the watermark on the visible photo area (photos with a different shape than the frame)
+function placeWm(slide){const img=slide.querySelector('img'),box=slide.querySelector('.wmbox');if(!img||!box||!img.naturalWidth)return;
+ const w=slide.clientWidth,h=slide.clientHeight,r=img.naturalWidth/img.naturalHeight,dw=Math.min(w,h*r),dh=dw/r;
+ Object.assign(box.style,{left:(w-dw)/2+'px',top:(h-dh)/2+'px',width:dw+'px',height:dh+'px'})}
+const placeAll=()=>document.querySelectorAll('.slide').forEach(placeWm);
+document.addEventListener('load',e=>{const sl=e.target.closest&&e.target.closest('.slide');if(sl&&e.target===sl.firstElementChild)placeWm(sl)},true);
+document.addEventListener('contextmenu',e=>{if(typeof WATERMARK!=='undefined'&&WATERMARK.blockRightClick&&e.target.tagName==='IMG')e.preventDefault()});
 const SHARES=[[36.5,63.5],[68,32]]; // width of left/right photo, row 1 then row 2
 // photos can be .jpg or .png: if one name is missing, the next is tried
 const TYPES=['jpg','png','jpeg','JPG','PNG','JPEG'];
@@ -486,7 +520,7 @@ function grid(){$('grid').innerHTML='';
   const b=document.createElement('button');b.className='card';
   const share=alone?100:SHARES[row%2][n%2];
   b.style.flex=`${share} 1 calc(${share}% - 5px)`;
-  b.innerHTML=`<img src="${src(p)}" alt="" loading="lazy"><div class="cap"><i></i><strong>${p.name}</strong><span>${p.client||p.type}</span><span>${p.address}</span></div>`;
+  b.innerHTML=`<img src="${src(p)}" alt="" loading="lazy"><div class="cap"><i></i><strong>${p.name}</strong><span>${p.client||p.type}</span><span>${p.address}</span></div>${wmbox()}`;
   b.onclick=()=>go(i);$('grid').append(b)})}
 function pills(el,list,cur,fn){el.innerHTML='';list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.onclick=()=>fn(n);el.append(b)})}
 function setFilter(n){filter=n;pills($('filters'),['All','Interior','Architecture'],n,v=>{setFilter(v);scrollTo(0,0)});grid()}
@@ -512,10 +546,10 @@ function route(){
  $('dSpecs').innerHTML=[...Object.entries(p.specs||{}),['Completed',p.date]].map(a=>`<div><span class="label">${a[0]}</span><br>${a[1]}</div>`).join('');
  $('dFoot').innerHTML=[['Scope',p.scope],['Category',p.category],['Address',p.address]].map(a=>`<div><span class="label">${a[0]}</span><strong>${a[1]}</strong></div>`).join('');
  const n=p.photos||1;
- $('track').innerHTML=Array.from({length:n},(_,k)=>`<img src="${src(p,k+1)}" alt="${p.name}, photo ${k+1} of ${n}" draggable="false">`).join('');
+ $('track').innerHTML=Array.from({length:n},(_,k)=>`<div class="slide"><img src="${src(p,k+1)}" alt="${p.name}, photo ${k+1} of ${n}" draggable="false">${wmbox()}</div>`).join('');
  $('pager').innerHTML='';if(n>1)for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label',`Photo ${k+1}`);b.onclick=()=>slide(k);$('pager').append(b)}
  // frame takes the exact shape of the cover photo (16:9, 4:3 or any other)
- const cover=$('track').firstElementChild,fit=()=>{if(cover.isConnected&&cover.naturalWidth)$('view').style.setProperty('--r',cover.naturalWidth/cover.naturalHeight)};
+ const cover=$('track').querySelector('img'),fit=()=>{if(cover.isConnected&&cover.naturalWidth)$('view').style.setProperty('--r',cover.naturalWidth/cover.naturalHeight)};
  cover.addEventListener('load',fit);if(cover.complete)fit();
  $('track').scrollLeft=0;mark();
  $('close').focus({preventScroll:true});
@@ -524,7 +558,7 @@ $('close').onclick=()=>{history.replaceState(null,'',location.pathname+location.
 $('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
 addEventListener('keydown',e=>{if(!$('detail').classList.contains('on'))return;if(e.key==='Escape')$('close').click();if(e.key==='ArrowLeft'){e.preventDefault();slide(at()-1)}if(e.key==='ArrowRight'){e.preventDefault();slide(at()+1)}});
 addEventListener('hashchange',route);
-addEventListener('resize',()=>{if($('detail').classList.contains('on')){track.scrollLeft=0;mark()}});
+addEventListener('resize',()=>{if($('detail').classList.contains('on')){track.scrollLeft=0;mark();placeAll()}});
 setFilter('All');route();
 </script>
 </body>
