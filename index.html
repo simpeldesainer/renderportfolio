@@ -34,7 +34,7 @@ a{color:inherit}
 ████████████████████████████████████████████████████████████████ -->
 <script>
 // Replaced a photo but still see the old one? Raise this number, save and push.
-const PHOTO_VERSION = 10;
+const PHOTO_VERSION = 8;
 
 // WATERMARK on every photo (homepage tiles and project sliders).
 // Text, or your own image: save a transparent PNG as watermark.png next to index.html.
@@ -242,15 +242,15 @@ const PROJECTS = [
   // ───────────── PROJECT 13 ─────────────
   {
     folder:   "project13",          // photos are in projects/project13/
-    name:     "Project 13",
-    type:     "Boutique hotel",
-    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
-    address:  "City, Country",
-    date:     "2026",
+    name:     "Pasir Ris Residence",
+    type:     "Apartment",
+    category: "Interior",       // "Interior", "Architecture" or "Commercial"
+    address:  "Singapore",
+    date:     "2025",
     description: `Short description of project 13.`,
     specs: {
-      "Floor area": "100 m²",
-      "Duration":   "12 wks",
+      "Floor area": "108 m²",
+      "Duration":   "3 wks",
     },
     scope:    "Interior design",
   },
@@ -272,15 +272,15 @@ const PROJECTS = [
   // ───────────── PROJECT 15 ─────────────
   {
     folder:   "project15",          // photos are in projects/project15/
-    name:     "Project 15",
+    name:     "Material Showroom",
     type:     "Retail store",
     category: "Commercial",       // "Interior", "Architecture" or "Commercial"
-    address:  "City, Country",
-    date:     "2026",
+    address:  "Indonesia",
+    date:     "2023",
     description: `Short description of project 15.`,
     specs: {
-      "Floor area": "100 m²",
-      "Duration":   "12 wks",
+      "Floor area": "125 m²",
+      "Duration":   "3 wks",
     },
     scope:    "Interior design",
   },
@@ -317,22 +317,22 @@ const PROJECTS = [
   // ───────────── PROJECT 18 ─────────────
   {
     folder:   "project18",          // photos are in projects/project18/
-    name:     "Project 18",
-    type:     "Showroom",
-    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
-    address:  "City, Country",
-    date:     "2026",
+    name:     "King George Residence",
+    type:     "Apartment",
+    category: "Interiorr",       // "Interior", "Architecture" or "Commercial"
+    address:  "Sinapore",
+    date:     "2024",
     description: `Short description of project 18.`,
     specs: {
-      "Floor area": "100 m²",
-      "Duration":   "12 wks",
+      "Floor area": "92 m²",
+      "Duration":   "3 wks",
     },
     scope:    "Interior design",
   },
   // ───────────── PROJECT 19 ─────────────
   {
     folder:   "project19",          // photos are in projects/project19/
-    name:     "King George Residencee",
+    name:     "King George Residence",
     type:     "Landed House",
     category: "Interior",       // "Interior", "Architecture" or "Commercial"
     address:  "Singapore",
@@ -437,15 +437,15 @@ const PROJECTS = [
   // ───────────── PROJECT 26 ─────────────
   {
     folder:   "project26",          // photos are in projects/project26/
-    name:     "Project 26",
-    type:     "Office",
+    name:     "Subang Cafe",
+    type:     "Cafe",
     category: "Commercial",       // "Interior", "Architecture" or "Commercial"
-    address:  "City, Country",
-    date:     "2026",
+    address:  "Malaysia",
+    date:     "2024",
     description: `Short description of project 26.`,
     specs: {
-      "Floor area": "100 m²",
-      "Duration":   "12 wks",
+      "Floor area": "64 m²",
+      "Duration":   "4 wks",
     },
     scope:    "Interior design",
   },
@@ -600,9 +600,9 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .pager button{width:28px;height:3px;background:#fff9;box-shadow:0 0 3px #0008;position:relative}
 .pager button::after{content:"";position:absolute;inset:-10px 0}
 .pager button[aria-current=true]{background:#fff;height:5px}
-@media(min-width:861px){#detail.on{display:flex;flex-direction:column}.top{flex:none}.sheet{flex:1 0 auto;height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:560px;grid-template-rows:minmax(0,1fr)}.info{gap:24px;min-height:0;overflow:visible}.media{container-type:size;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.view{flex:none;width:100cqw;height:100cqh;aspect-ratio:auto}#dTitle{margin-top:3vh}}
+@media(min-width:861px){#detail.on{display:flex;flex-direction:column}.top{flex:none}.sheet{flex:1 0 auto;height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:560px;grid-template-rows:minmax(0,1fr)}.info{gap:24px;min-height:0;overflow:visible}.media{container-type:size;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.view{flex:none;width:min(100cqw,calc(100cqh * var(--r,4/3)))}#dTitle{margin-top:3vh}}
 @media(min-width:861px) and (max-width:1200px){.sheet{grid-template-columns:1fr 1.3fr}}
-@media(max-width:860px){.view{max-height:78vh;max-height:78dvh}.sheet{grid-template-columns:1fr}.media{order:-1}#dTitle{margin-top:0}}
+@media(max-width:860px){.sheet{grid-template-columns:1fr}.media{order:-1}#dTitle{margin-top:0}}
 </style>
 <div id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="top">
