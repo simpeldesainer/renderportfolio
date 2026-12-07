@@ -44,7 +44,7 @@ const WATERMARK = {
   text:     "Galerie 89",     // used when there is no watermark.png
   image:    "watermark.png",   // "" = always use the text
   position: "bottom-right",
-  opacity:  0.65,
+  opacity:  0.2,                // 0.2 = 20%
   textSize: 2.2,               // text size, % of photo width
   imageSize: 14,               // image width, % of photo width
   blockRightClick: true,       // stops right-click save on photos (not a real protection)
@@ -62,32 +62,32 @@ const PROJECTS = [
   // ───────────── PROJECT 1 ─────────────
   {
     folder:   "project1",          // photos are in projects/project1/
-    name:     "Project 1",
-    type:     "Apartment living room",
-    category: "Interior",       // "Interior", "Architecture" or "Commercial"
-    address:  "Senopati, Jakarta",
-    date:     "2026",
+    name:     "Burma Social",
+    type:     "Ethnical Cafe",
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
+    address:  "Vietnam",
+    date:     "2024",
     description: `A compact city apartment opened into one continuous living space. A low walnut credenza and travertine table keep sightlines long, while curved seating softens the rigid tower grid.`,
     specs: {
-      "Floor area": "128 m²",
-      "Duration":   "14 wks",
+      "Floor area": "87 m²",
+      "Duration":   "3 wks",
     },
-    scope:    "Interior design & build",
+    scope:    "Interior design only",
   },
   // ───────────── PROJECT 2 ─────────────
   {
     folder:   "project2",          // photos are in projects/project2/
-    name:     "Project 2",
-    type:     "Private villa",
-    category: "Architecture",       // "Interior", "Architecture" or "Commercial"
-    address:  "Uluwatu, Bali",
-    date:     "2025",
+    name:     "Southpoint",
+    type:     "Restaurant",
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
+    address:  "Singapore",
+    date:     "2026",
     description: `Two stacked volumes frame a pool and garden court. The deep roof slab and teak screens shade the glass, letting the house stay open to the breeze through most of the day.`,
     specs: {
-      "Floor area": "420 m²",
-      "Duration":   "18 mos",
+      "Floor area": "150 m²",
+      "Duration":   "1 mos",
     },
-    scope:    "Architecture & interior",
+    scope:    "Architecture & interior design",
   },
   // ───────────── PROJECT 3 ─────────────
   {
@@ -182,15 +182,15 @@ const PROJECTS = [
   // ───────────── PROJECT 9 ─────────────
   {
     folder:   "project9",          // photos are in projects/project9/
-    name:     "Project 9",
-    type:     "Apartment",
-    category: "Architecture",       // "Interior", "Architecture" or "Commercial"
-    address:  "City, Country",
-    date:     "2026",
+    name:     "Kopitiam at Hillion",
+    type:     "Foodcourt",
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
+    address:  "Singapore",
+    date:     "2025",
     description: `Short description of project 9.`,
     specs: {
-      "Floor area": "100 m²",
-      "Duration":   "12 wks",
+      "Floor area": "286 m²",
+      "Duration":   "8 wks",
     },
     scope:    "Interior design",
   },
@@ -634,7 +634,15 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 <script>
 // ---- page (no need to edit below) ----
 if(typeof PROJECTS==='undefined'){document.getElementById('grid').textContent='The project list has a typing error. Check for a missing quote, comma or bracket in the PROJECTS block.';throw new Error('PROJECTS not loaded')}
-const P=PROJECTS;
+// Newest first: sorted by the date: of each project. Same date = order of the blocks above.
+// date: can be "2026", "March 2026", "Mar 2026", "2026-03", "03/2026" or "15 March 2026"
+const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function dateValue(t){t=String(t||'').toLowerCase();const y=(t.match(/\b(19|20)\d\d\b/)||[])[0];if(!y)return 0;
+ let m=MONTHS.findIndex(x=>t.includes(x));
+ if(m<0){const a=t.match(/\b(1[0-2]|0?[1-9])\s*[\/\-.]\s*(?:19|20)\d\d\b/)||t.match(/\b(?:19|20)\d\d\s*[\/\-.]\s*(1[0-2]|0?[1-9])\b/);m=a?parseInt(a[1])-1:0}
+ const d=(t.replace(y,' ').match(/\b([0-2]?\d|3[01])\b/)||[])[1];
+ return +y*10000+(m+1)*100+(d&&m>=0&&MONTHS.some(x=>t.includes(x))?+d:0)}
+const P=PROJECTS.map((p,i)=>[p,i]).sort((a,b)=>dateValue(b[0].date)-dateValue(a[0].date)||a[1]-b[1]).map(a=>a[0]);
 const $=id=>document.getElementById(id);
 let filter='All',lastFocus,idx=0;
 const slug=p=>p.folder;

@@ -26,6 +26,9 @@ shows instead. To resize, search for LOGO SIZE in index.html.
 ## Replaced a photo but the old one still shows
 Raise PHOTO_VERSION at the top of the project list, push, then press Ctrl+F5.
 
+## Order
+Projects are sorted automatically, newest `date:` first (e.g. "2026", "March 2026", "03/2026"). Same date keeps the block order.
+
 ## Main page
 - Two photos per row; wide and narrow alternate. Order of blocks = order on page.
 - `1.jpg` is cropped to fill its tile, so keep the subject centred. Use about 2400 px wide.
