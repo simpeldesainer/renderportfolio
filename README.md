@@ -1,4 +1,4 @@
-# ruang ke ruang portfolio
+# Studio portfolio
 
 ## Folder
     index.html          the website; the project list is at the top of <body>
@@ -31,6 +31,15 @@ Raise PHOTO_VERSION at the top of the project list, push, then press Ctrl+F5.
 - `1.jpg` is cropped to fill its tile, so keep the subject centred. Use about 2400 px wide.
 - Captions: name, client (or type), address.
 - Menu "Contact us" appears when CONTACT_LINK is filled in.
+
+## Watermark
+Set in the WATERMARK block at the top of the project list in index.html: text, position, opacity, size.
+For your own mark, save a transparent PNG as `watermark.png` next to index.html (white or light works best).
+`on: false` turns it off. It is added when the page loads, so your original files stay clean.
+
+## Number of projects
+30 slots are ready (project1 to project30). Fewer than 30 is fine: delete the blocks you do not need.
+More than 30 also works: copy a block and add a folder.
 
 ## Add a project
 Copy one `{ ... },` block, give it a new `folder:` (lowercase, no spaces),
