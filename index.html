@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12203a">
 <!-- Browser tab title -->
 <title>Studio Name — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* white editorial catalogue: type does the hierarchy, the image carries the colour */
-:root{--bg:#fff;--ink:#111;--mute:#8d8d8d;--line:#dcdcdc;--studio:#dedddb;--pad:clamp(16px,2.4vw,36px)}
+/* COLOURS + FONTS: change here. navy background, gold text, serif headings */
+:root{--bg:#12203a;--ink:#c9aa78;--mute:#9b8868;--body:#e6dcc8;--line:#2a3550;--studio:#1b2a49;--card:#fff;--navy:#12203a;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--pad:clamp(16px,2.4vw,36px)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:400 13px/1.6 Inter,Helvetica,Arial,sans-serif;color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:400 13px/1.6 Inter,Helvetica,Arial,sans-serif;color-scheme:dark}
+h1,h2,h3{font-family:var(--serif)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-.label{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -30,7 +33,7 @@ a{color:inherit}
 ████████████████████████████████████████████████████████████████ -->
 <script>
 // Replaced a photo but still see the old one? Raise this number, save and push.
-const PHOTO_VERSION = 6;
+const PHOTO_VERSION = 7;
 
 // WATERMARK on every photo (homepage tiles and project sliders).
 // Text, or your own image: save a transparent PNG as watermark.png next to index.html.
@@ -540,28 +543,31 @@ const PROJECTS = [
 <style>
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 32px;padding:0 clamp(16px,2vw,38px);min-height:106px}
 .brand{text-decoration:none;display:flex;align-items:center}
-.brand b{font-weight:600;font-size:clamp(24px,3vw,44px);letter-spacing:-.03em;line-height:1}
+.brand b{font-family:var(--serif);color:#fff;font-weight:500;font-size:clamp(28px,3.2vw,46px);letter-spacing:-.01em;line-height:1}
 /* LOGO SIZE: change the height below */
 .brand img{display:block;height:52px;width:auto;max-width:60vw;object-fit:contain}
 nav{display:flex;flex-wrap:wrap;gap:8px clamp(18px,2.2vw,40px);align-items:center}
-nav a,nav button{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
+nav a,nav button{text-decoration:none;font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent;color:var(--ink)}
+nav a:hover,nav button:hover{color:#fff}
+#contact{border-bottom-color:var(--ink)}
 nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .filters{display:contents}
-@media(max-width:700px){header{padding-top:16px;padding-bottom:12px;min-height:0}.brand img{height:38px}nav a,nav button{font-size:11px}}
+@media(max-width:700px){header{padding-top:16px;padding-bottom:12px;min-height:0}.brand img{height:38px}nav a,nav button{font-size:10px}}
 </style>
 <header><a class="brand" href="./"><img src="logo.png" alt="Studio Name" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><b>Studio Name</b></a><nav><div class="filters" id="filters"></div><a href="#studio">Studio</a><a id="contact" hidden target="_blank" rel="noopener">Contact us</a></nav></header>
 
 <style>
 /* photo mosaic: rows of two, wide and narrow alternating, thin white gutters */
 #grid{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
-.card{position:relative;flex:1 1 0;height:clamp(300px,40vw,820px);overflow:hidden;text-align:left;color:#fff;background:#d9d8d6;min-width:0}
+.card{position:relative;flex:1 1 0;height:clamp(300px,40vw,820px);overflow:hidden;text-align:left;color:#fff;background:var(--studio);min-width:0}
 .card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
 .card:hover>img,.card:focus-visible>img{transform:scale(1.03)}
-.card:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
-.card::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000a)}
-.cap{position:absolute;z-index:1;left:clamp(14px,1.5vw,28px);right:14px;bottom:clamp(14px,1.8vw,30px);font-size:clamp(12px,.9vw,15px);line-height:1.35;text-transform:uppercase;text-shadow:0 1px 3px #0008}
-.cap i{display:block;width:11px;height:11px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%);margin-bottom:12px}
-.cap strong{display:block;font-weight:600}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.card::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#12203ae6)}
+.cap{position:absolute;z-index:1;left:clamp(14px,1.5vw,28px);right:14px;bottom:clamp(14px,1.8vw,30px);font-size:clamp(10px,.75vw,12px);letter-spacing:.1em;line-height:1.5;text-transform:uppercase;text-shadow:0 1px 3px #0008}
+.cap strong{text-transform:none}
+.cap i{display:block;width:11px;height:11px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%);margin-bottom:12px}
+.cap strong{display:block;font-family:var(--serif);font-weight:600;font-size:1.9em;letter-spacing:.01em;line-height:1.1;margin-bottom:3px}
 .cap span{display:block}
 @media(max-width:700px){.card{flex:0 0 100%!important;height:auto;aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){.card:hover>img{transform:none}}
@@ -579,7 +585,7 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 
 <style>
 #studio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding:48px var(--pad) 72px;border-top:1px solid var(--line)}
-#studio p{margin-top:12px;max-width:38ch}
+#studio p{margin-top:12px;max-width:38ch;color:var(--body);font-size:14px}
 </style>
 <!-- Studio text, services and offices (footer) -->
 <footer id="studio">
@@ -589,29 +595,30 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 </footer>
 
 <style>
-#detail{position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;display:none}
+#detail{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;display:none}
 #detail.on{display:block}
 .top{display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad)}
 .top .label{display:flex;gap:14px;align-items:center}
 #close{font-size:10px;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
 #close i{font-style:normal;font-size:30px;line-height:1;color:var(--ink);font-weight:300}
+.top button{color:var(--ink)}
 .sheet{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--pad);padding:0 var(--pad) var(--pad);min-height:calc(100% - 56px)}
 .info{display:flex;flex-direction:column;gap:36px}
-#dTitle{font-weight:400;font-size:clamp(32px,4.2vw,62px);line-height:1.05;letter-spacing:-.015em;text-transform:uppercase;margin-top:6vh}
-#dType{color:var(--mute);margin-top:8px}
-.cols{max-width:380px}
-#dDesc{margin-top:18px}
+#dTitle{font-weight:600;font-size:clamp(38px,4.6vw,72px);line-height:1.02;letter-spacing:-.005em;color:var(--ink);margin-top:6vh}
+#dType{color:var(--mute);margin-top:10px;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.cols{max-width:400px}
+#dDesc{margin-top:18px;color:var(--body);font-size:14px;line-height:1.75}
 .specs{display:inline-flex;flex-wrap:wrap;margin-top:30px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.specs div{padding:9px 18px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{padding:9px 18px;text-align:center;color:var(--ink);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .foot{margin-top:auto;display:flex;gap:48px;flex-wrap:wrap}
-.foot strong{display:block;font-weight:400;font-size:17px;margin-top:8px}
+.foot strong{display:block;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.1;margin-top:8px;color:var(--ink)}
 .view{position:relative;width:100%;aspect-ratio:var(--r,4/3);overflow:hidden}
 .track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
 .track::-webkit-scrollbar{display:none}
 .track.drag{scroll-snap-type:none;cursor:grabbing}
 .slide{flex:0 0 100%;min-width:0;height:100%;position:relative;scroll-snap-align:start}
 .slide>img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
-.arrow{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;background:#fffc;font-size:16px}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;background:var(--card);color:var(--navy);font-size:16px}
 .arrow:disabled{opacity:0;pointer-events:none}
 #back{left:12px}#fwd{right:12px}
 .pager{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px}

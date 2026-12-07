@@ -32,6 +32,9 @@ Raise PHOTO_VERSION at the top of the project list, push, then press Ctrl+F5.
 - Captions: name, client (or type), address.
 - Menu "Contact us" appears when CONTACT_LINK is filled in.
 
+## Colours and fonts
+Search COLOURS + FONTS in index.html: navy background, gold text, white card, Cormorant Garamond headings, Inter small text.
+
 ## Watermark
 Set in the WATERMARK block at the top of the project list in index.html: text, position, opacity, size.
 For your own mark, save a transparent PNG as `watermark.png` next to index.html (white or light works best).
