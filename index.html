@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ruang ke ruang — Portfolio</title>
+<!-- Browser tab title -->
+<title>Studio Name — Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* white editorial catalogue: type does the hierarchy, the image carries the colour */
@@ -24,11 +25,12 @@ a{color:inherit}
      • Change only the text between the quotes. Keep the quotes and commas.
      • description uses backticks ` ` so apostrophes are fine.
      • New project: copy one whole { ... }, block and add a folder in projects/.
-     • The order here is the order on the website.
+     • The order here is the order on the website. Any number of projects works (20 are set up).
+     • Unused project? Delete its whole { ... }, block, or leave it: a project with no cover photo is hidden.
 ████████████████████████████████████████████████████████████████ -->
 <script>
 // Replaced a photo but still see the old one? Raise this number, save and push.
-const PHOTO_VERSION = 3;
+const PHOTO_VERSION = 4;
 
 // CONTACT US link in the menu. Leave "" to hide it.
 // WhatsApp: "https://wa.me/62XXXXXXXXXXX"   Email: "mailto:you@yourdomain.com"
@@ -164,6 +166,198 @@ const PROJECTS = [
     },
     scope:    "Architecture & interior",
   },
+  // ───────────── PROJECT 9 ─────────────
+  {
+    folder:   "project9",          // photos are in projects/project9/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 9",
+    type:     "Apartment",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 9.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 10 ─────────────
+  {
+    folder:   "project10",          // photos are in projects/project10/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 10",
+    type:     "Villa",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 10.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 11 ─────────────
+  {
+    folder:   "project11",          // photos are in projects/project11/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 11",
+    type:     "Restaurant",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 11.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 12 ─────────────
+  {
+    folder:   "project12",          // photos are in projects/project12/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 12",
+    type:     "Café",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 12.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 13 ─────────────
+  {
+    folder:   "project13",          // photos are in projects/project13/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 13",
+    type:     "Boutique hotel",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 13.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 14 ─────────────
+  {
+    folder:   "project14",          // photos are in projects/project14/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 14",
+    type:     "Office",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 14.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 15 ─────────────
+  {
+    folder:   "project15",          // photos are in projects/project15/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 15",
+    type:     "Retail store",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 15.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 16 ─────────────
+  {
+    folder:   "project16",          // photos are in projects/project16/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 16",
+    type:     "Townhouse",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 16.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 17 ─────────────
+  {
+    folder:   "project17",          // photos are in projects/project17/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 17",
+    type:     "Spa",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 17.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 18 ─────────────
+  {
+    folder:   "project18",          // photos are in projects/project18/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 18",
+    type:     "Showroom",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 18.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 19 ─────────────
+  {
+    folder:   "project19",          // photos are in projects/project19/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 19",
+    type:     "Penthouse",
+    category: "Architecture",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 19.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
+  // ───────────── PROJECT 20 ─────────────
+  {
+    folder:   "project20",          // photos are in projects/project20/
+    photos:   1,                // how many: 1, 2, 3 ... (.jpg or .png)
+    name:     "Project 20",
+    type:     "Clinic",
+    category: "Interior",       // "Interior" or "Architecture"
+    address:  "City, Country",
+    date:     "2026",
+    description: `Short description of project 20.`,
+    specs: {
+      "Floor area": "100 m²",
+      "Duration":   "12 wks",
+    },
+    scope:    "Interior design",
+  },
 ];
 </script>
 <!-- ███████████████████  END OF PROJECT LIST  ███████████████████ -->
@@ -181,7 +375,7 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .filters{display:contents}
 @media(max-width:700px){header{padding-top:16px;padding-bottom:12px;min-height:0}.brand img{height:38px}nav a,nav button{font-size:11px}}
 </style>
-<header><a class="brand" href="./"><img src="logo.png" alt="ruang ke ruang" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><b>ruang ke ruang</b></a><nav><div class="filters" id="filters"></div><a href="#studio">Studio</a><a id="contact" hidden target="_blank" rel="noopener">Contact us</a></nav></header>
+<header><a class="brand" href="./"><img src="logo.png" alt="Studio Name" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><b>Studio Name</b></a><nav><div class="filters" id="filters"></div><a href="#studio">Studio</a><a id="contact" hidden target="_blank" rel="noopener">Contact us</a></nav></header>
 
 <style>
 /* photo mosaic: rows of two, wide and narrow alternating, thin white gutters */
@@ -207,9 +401,9 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 </style>
 <!-- Studio text, services and offices (footer) -->
 <footer id="studio">
-  <div><div class="label">Studio</div><p>ruang ke ruang is an interior design studio working between Jakarta and Bali.</p></div>
+  <div><div class="label">Studio</div><p>Studio Name is an interior and architectural design studio.</p></div>
   <div><div class="label">Services</div><p>Interior design<br>Architectural design<br>Design &amp; build<br>Furniture and styling</p></div>
-  <div><div class="label">Offices</div><p>Jakarta<br>Bali</p></div>
+  <div><div class="label">Offices</div><p>Your city</p></div>
 </footer>
 
 <style>
@@ -285,7 +479,7 @@ const SHARES=[[36.5,63.5],[68,32]]; // width of left/right photo, row 1 then row
 const TYPES=['jpg','png','jpeg','JPG','PNG','JPEG'];
 document.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG')return;
  const m=(img.getAttribute('src')||'').match(/^(projects\/.+)\.(\w+)(\?.*)?$/);if(!m)return;
- const next=TYPES[TYPES.indexOf(m[2])+1];if(next)img.src=`${m[1]}.${next}${m[3]||''}`},true);
+ const next=TYPES[TYPES.indexOf(m[2])+1];if(next)img.src=`${m[1]}.${next}${m[3]||''}`;else if(img.closest('.card'))img.closest('.card').remove()},true);
 function grid(){$('grid').innerHTML='';
  const list=P.map((p,i)=>[p,i]).filter(([p])=>filter==='All'||p.category===filter);
  list.forEach(([p,i],n)=>{const row=Math.floor(n/2),alone=n===list.length-1&&n%2===0;
