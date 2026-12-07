@@ -30,6 +30,7 @@ Raise PHOTO_VERSION at the top of the project list, push, then press Ctrl+F5.
 - Two photos per row; wide and narrow alternate. Order of blocks = order on page.
 - `1.jpg` is cropped to fill its tile, so keep the subject centred. Use about 2400 px wide.
 - Captions: name, client (or type), address.
+- Menu: All, Interior, Architecture, Commercial. Each project's `category:` decides where it appears.
 - Menu "Contact us" appears when CONTACT_LINK is filled in.
 
 ## Colours and fonts

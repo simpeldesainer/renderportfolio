@@ -41,7 +41,7 @@ const PHOTO_VERSION = 8;
 // position: "bottom-right", "bottom-left", "top-right", "top-left" or "center"
 const WATERMARK = {
   on:       true,              // false = no watermark
-  text:     "STUDIO NAME",     // used when there is no watermark.png
+  text:     "Galerie 89",     // used when there is no watermark.png
   image:    "watermark.png",   // "" = always use the text
   position: "bottom-right",
   opacity:  0.65,
@@ -49,6 +49,9 @@ const WATERMARK = {
   imageSize: 14,               // image width, % of photo width
   blockRightClick: true,       // stops right-click save on photos (not a real protection)
 };
+
+// MENU FILTERS: each project's category: must be one of these words. Rename or add words if you like.
+const CATEGORIES = ["Interior", "Architecture", "Commercial"];
 
 // CONTACT US link in the menu. Leave "" to hide it.
 // WhatsApp: "https://wa.me/62XXXXXXXXXXX"   Email: "mailto:you@yourdomain.com"
@@ -61,7 +64,7 @@ const PROJECTS = [
     folder:   "project1",          // photos are in projects/project1/
     name:     "Project 1",
     type:     "Apartment living room",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Interior",       // "Interior", "Architecture" or "Commercial"
     address:  "Senopati, Jakarta",
     date:     "2026",
     description: `A compact city apartment opened into one continuous living space. A low walnut credenza and travertine table keep sightlines long, while curved seating softens the rigid tower grid.`,
@@ -76,7 +79,7 @@ const PROJECTS = [
     folder:   "project2",          // photos are in projects/project2/
     name:     "Project 2",
     type:     "Private villa",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Architecture",       // "Interior", "Architecture" or "Commercial"
     address:  "Uluwatu, Bali",
     date:     "2025",
     description: `Two stacked volumes frame a pool and garden court. The deep roof slab and teak screens shade the glass, letting the house stay open to the breeze through most of the day.`,
@@ -91,7 +94,7 @@ const PROJECTS = [
     folder:   "project3",          // photos are in projects/project3/
     name:     "Project 3",
     type:     "Restaurant",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "Menteng, Jakarta",
     date:     "2025",
     description: `A dining room arranged around a long banquette wall. Low pendant lights give each table its own pool of warmth and keep the room intimate even when full.`,
@@ -106,7 +109,7 @@ const PROJECTS = [
     folder:   "project4",          // photos are in projects/project4/
     name:     "Project 4",
     type:     "Café",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "Canggu, Bali",
     date:     "2024",
     description: `A narrow shophouse turned café, organised by a single tiled counter. Pale timber and open shelving make a small footprint read as light and generous.`,
@@ -121,7 +124,7 @@ const PROJECTS = [
     folder:   "project5",          // photos are in projects/project5/
     name:     "Project 5",
     type:     "Courtyard house",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Architecture",       // "Interior", "Architecture" or "Commercial"
     address:  "Ubud, Bali",
     date:     "2024",
     description: `Three pavilions gather around a planted courtyard with a mature tree at its centre. Every room has two open sides, so cross-ventilation does the work of cooling.`,
@@ -136,7 +139,7 @@ const PROJECTS = [
     folder:   "project6",          // photos are in projects/project6/
     name:     "Project 6",
     type:     "Hotel suite",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "Kemang, Jakarta",
     date:     "2026",
     description: `A calm suite built on a single warm tone. A full-width headboard wall hides storage and lighting, leaving the floor clear around the bed.`,
@@ -151,7 +154,7 @@ const PROJECTS = [
     folder:   "project7",          // photos are in projects/project7/
     name:     "Project 7",
     type:     "Creative office",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "SCBD, Jakarta",
     date:     "2023",
     description: `A flexible workplace with shared tables at its heart and quiet edges for focus. Felt and open shelving manage sound without closing the plan into rooms.`,
@@ -166,7 +169,7 @@ const PROJECTS = [
     folder:   "project8",          // photos are in projects/project8/
     name:     "Project 8",
     type:     "Retail pavilion",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "Seminyak, Bali",
     date:     "2023",
     description: `A freestanding store with a floating roof and a slatted timber face. Goods are shown on low plinths, visible from the street through the open front.`,
@@ -181,7 +184,7 @@ const PROJECTS = [
     folder:   "project9",          // photos are in projects/project9/
     name:     "Project 9",
     type:     "Apartment",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Architecture",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 9.`,
@@ -196,7 +199,7 @@ const PROJECTS = [
     folder:   "project10",          // photos are in projects/project10/
     name:     "Project 10",
     type:     "Villa",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Interior",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 10.`,
@@ -211,7 +214,7 @@ const PROJECTS = [
     folder:   "project11",          // photos are in projects/project11/
     name:     "Project 11",
     type:     "Restaurant",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 11.`,
@@ -226,7 +229,7 @@ const PROJECTS = [
     folder:   "project12",          // photos are in projects/project12/
     name:     "Project 12",
     type:     "Café",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 12.`,
@@ -241,7 +244,7 @@ const PROJECTS = [
     folder:   "project13",          // photos are in projects/project13/
     name:     "Project 13",
     type:     "Boutique hotel",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 13.`,
@@ -256,7 +259,7 @@ const PROJECTS = [
     folder:   "project14",          // photos are in projects/project14/
     name:     "Project 14",
     type:     "Office",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 14.`,
@@ -271,7 +274,7 @@ const PROJECTS = [
     folder:   "project15",          // photos are in projects/project15/
     name:     "Project 15",
     type:     "Retail store",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 15.`,
@@ -286,7 +289,7 @@ const PROJECTS = [
     folder:   "project16",          // photos are in projects/project16/
     name:     "Project 16",
     type:     "Townhouse",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Interior",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 16.`,
@@ -301,7 +304,7 @@ const PROJECTS = [
     folder:   "project17",          // photos are in projects/project17/
     name:     "Project 17",
     type:     "Spa",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 17.`,
@@ -316,7 +319,7 @@ const PROJECTS = [
     folder:   "project18",          // photos are in projects/project18/
     name:     "Project 18",
     type:     "Showroom",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 18.`,
@@ -331,7 +334,7 @@ const PROJECTS = [
     folder:   "project19",          // photos are in projects/project19/
     name:     "Project 19",
     type:     "Penthouse",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Architecture",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 19.`,
@@ -346,7 +349,7 @@ const PROJECTS = [
     folder:   "project20",          // photos are in projects/project20/
     name:     "Project 20",
     type:     "Clinic",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 20.`,
@@ -361,7 +364,7 @@ const PROJECTS = [
     folder:   "project21",          // photos are in projects/project21/
     name:     "Project 21",
     type:     "Apartment",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Architecture",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 21.`,
@@ -376,7 +379,7 @@ const PROJECTS = [
     folder:   "project22",          // photos are in projects/project22/
     name:     "Project 22",
     type:     "Villa",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Interior",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 22.`,
@@ -391,7 +394,7 @@ const PROJECTS = [
     folder:   "project23",          // photos are in projects/project23/
     name:     "Project 23",
     type:     "Restaurant",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 23.`,
@@ -406,7 +409,7 @@ const PROJECTS = [
     folder:   "project24",          // photos are in projects/project24/
     name:     "Project 24",
     type:     "Café",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 24.`,
@@ -421,7 +424,7 @@ const PROJECTS = [
     folder:   "project25",          // photos are in projects/project25/
     name:     "Project 25",
     type:     "Boutique hotel",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 25.`,
@@ -436,7 +439,7 @@ const PROJECTS = [
     folder:   "project26",          // photos are in projects/project26/
     name:     "Project 26",
     type:     "Office",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 26.`,
@@ -451,7 +454,7 @@ const PROJECTS = [
     folder:   "project27",          // photos are in projects/project27/
     name:     "Project 27",
     type:     "Retail store",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 27.`,
@@ -466,7 +469,7 @@ const PROJECTS = [
     folder:   "project28",          // photos are in projects/project28/
     name:     "Project 28",
     type:     "Townhouse",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Interior",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 28.`,
@@ -481,7 +484,7 @@ const PROJECTS = [
     folder:   "project29",          // photos are in projects/project29/
     name:     "Project 29",
     type:     "Spa",
-    category: "Architecture",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 29.`,
@@ -496,7 +499,7 @@ const PROJECTS = [
     folder:   "project30",          // photos are in projects/project30/
     name:     "Project 30",
     type:     "Showroom",
-    category: "Interior",       // "Interior" or "Architecture"
+    category: "Commercial",       // "Interior", "Architecture" or "Commercial"
     address:  "City, Country",
     date:     "2026",
     description: `Short description of project 30.`,
@@ -525,7 +528,7 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .filters{display:contents}
 @media(max-width:700px){header{padding-top:16px;padding-bottom:12px;min-height:0}.brand img{height:38px}nav a,nav button{font-size:10px}}
 </style>
-<header><a class="brand" href="./"><img src="logo.png" alt="Studio Name" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><b>Studio Name</b></a><nav><div class="filters" id="filters"></div><a href="#studio">Studio</a><a id="contact" hidden target="_blank" rel="noopener">Contact us</a></nav></header>
+<header><a class="brand" href="./"><img src="logo.png" alt="Studio Name" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><b>Studio Name</b></a><nav><div class="filters" id="filters"></div><a id="contact" hidden target="_blank" rel="noopener">Contact us</a></nav></header>
 
 <style>
 /* photo mosaic: rows of two, wide and narrow alternating, thin white gutters */
@@ -662,7 +665,7 @@ function grid(){$('grid').innerHTML='';
   b.innerHTML=`<img src="${src(p)}" alt="" loading="lazy"><div class="cap"><i></i><strong>${p.name}</strong><span>${p.client||p.type}</span><span>${p.address}</span></div>${wmbox()}`;
   b.onclick=()=>go(i);$('grid').append(b)})}
 function pills(el,list,cur,fn){el.innerHTML='';list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.onclick=()=>fn(n);el.append(b)})}
-function setFilter(n){filter=n;pills($('filters'),['All','Interior','Architecture'],n,v=>{setFilter(v);scrollTo(0,0)});grid()}
+function setFilter(n){filter=n;pills($('filters'),['All',...CATEGORIES],n,v=>{setFilter(v);scrollTo(0,0)});grid()}
 if(typeof CONTACT_LINK!=='undefined'&&CONTACT_LINK){$('contact').href=CONTACT_LINK;$('contact').hidden=false}
 const go=i=>{location.hash=slug(P[(i+P.length)%P.length])};
 const track=$('track');
