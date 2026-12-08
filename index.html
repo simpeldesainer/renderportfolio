@@ -644,7 +644,7 @@ function dateValue(t){t=String(t||'').toLowerCase();const y=(t.match(/\b(19|20)\
  if(m<0){const a=t.match(/\b(1[0-2]|0?[1-9])\s*[\/\-.]\s*(?:19|20)\d\d\b/)||t.match(/\b(?:19|20)\d\d\s*[\/\-.]\s*(1[0-2]|0?[1-9])\b/);m=a?parseInt(a[1])-1:0}
  const d=(t.replace(y,' ').match(/\b([0-2]?\d|3[01])\b/)||[])[1];
  return +y*10000+(m+1)*100+(d&&m>=0&&MONTHS.some(x=>t.includes(x))?+d:0)}
-const P=PROJECTS.map((p,i)=>[p,i]).sort((a,b)=>dateValue(b[0].date)-dateValue(a[0].date)||a[1]-b[1]).map(a=>a[0]);
+let P=PROJECTS.map((p,i)=>[p,i]).sort((a,b)=>dateValue(b[0].date)-dateValue(a[0].date)||a[1]-b[1]).map(a=>a[0]);
 const $=id=>document.getElementById(id);
 let filter='All',lastFocus,idx=0;
 const slug=p=>p.folder;
@@ -672,7 +672,7 @@ function grid(){$('grid').innerHTML='';
   const b=document.createElement('button');b.className='card';
   const share=alone?100:SHARES[row%2][n%2];
   b.style.flex=`${share} 1 calc(${share}% - 5px)`;
-  b.innerHTML=`<img src="${src(p)}" alt="" loading="lazy"><div class="cap"><i></i><strong>${p.name}</strong><span>${p.client||p.type}</span><span>${p.address}</span></div>${wmbox()}`;
+  b.innerHTML=`<img src="${p._cover||src(p)}" alt=""><div class="cap"><i></i><strong>${p.name}</strong><span>${p.client||p.type}</span><span>${p.address}</span></div>${wmbox()}`;
   b.onclick=()=>go(i);$('grid').append(b)})}
 function pills(el,list,cur,fn){el.innerHTML='';list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.onclick=()=>fn(n);el.append(b)})}
 function setFilter(n){filter=n;pills($('filters'),['All',...CATEGORIES],n,v=>{setFilter(v);scrollTo(0,0)});grid()}
@@ -715,7 +715,8 @@ $('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
 addEventListener('keydown',e=>{if(!$('detail').classList.contains('on'))return;if(e.key==='Escape')$('close').click();if(e.key==='ArrowLeft'){e.preventDefault();slide(at()-1)}if(e.key==='ArrowRight'){e.preventDefault();slide(at()+1)}});
 addEventListener('hashchange',route);
 addEventListener('resize',()=>{if($('detail').classList.contains('on')){track.scrollLeft=0;mark();placeAll()}});
-setFilter('All');route();
+// check which projects have a cover photo BEFORE building the grid, so empty slots never leave gaps or break the row pattern
+Promise.all(P.map(p=>probe(p,1).then(f=>{p._ok=!!f;p._cover=f&&f.u}))).then(()=>{P=P.filter(p=>p._ok);setFilter('All');route()});
 </script>
 </body>
 </html>
