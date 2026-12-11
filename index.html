@@ -604,7 +604,7 @@ nav button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .pager button[aria-current=true]{background:#fff;height:5px}
 @media(min-width:861px){#detail.on{display:flex;flex-direction:column}.top{flex:none}.sheet{flex:1 0 auto;height:calc(100vh - 58px);height:calc(100dvh - 58px);min-height:560px;padding-bottom:14px;grid-template-rows:minmax(0,1fr)}.info{gap:24px;min-height:0;overflow:visible}.media{container-type:size;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.view{flex:none;width:100cqw;height:100cqh;aspect-ratio:auto}#dTitle{margin-top:3vh}}
 @media(min-width:861px) and (max-width:1200px){.sheet{grid-template-columns:1fr 1.3fr}}
-@media(max-width:860px){.view{max-height:78vh;max-height:78dvh}.sheet{grid-template-columns:1fr}.media{order:-1}#dTitle{margin-top:0}}
+@media(max-width:860px){.media{order:-1;margin:0 calc(-1*var(--pad))}.view{width:100%;aspect-ratio:auto;height:min(78vh,calc(100vw / var(--r,1.3333)));height:min(78dvh,calc(100vw / var(--r,1.3333)))}.sheet{grid-template-columns:minmax(0,1fr)}#dTitle{margin-top:0}}
 </style>
 <div id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="top">
