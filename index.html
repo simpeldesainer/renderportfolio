@@ -672,7 +672,7 @@ function grid(){$('grid').innerHTML='';
   const b=document.createElement('button');b.className='card';
   const share=alone?100:SHARES[row%2][n%2];
   b.style.flex=`${share} 1 calc(${share}% - 5px)`;
-  b.innerHTML=`<img src="${p._cover||src(p)}" alt=""><div class="cap"><i></i><strong>${p.name}</strong><span>${p.client||p.type}</span><span>${p.address}</span></div>${wmbox()}`;
+  b.innerHTML=`<img src="${p._cover||src(p)}" alt="" loading="lazy" decoding="async"><div class="cap"><i></i><strong>${p.name}</strong><span>${p.client||p.type}</span><span>${p.address}</span></div>${wmbox()}`;
   b.onclick=()=>go(i);$('grid').append(b)})}
 function pills(el,list,cur,fn){el.innerHTML='';list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.onclick=()=>fn(n);el.append(b)})}
 function setFilter(n){filter=n;pills($('filters'),['All',...CATEGORIES],n,v=>{setFilter(v);scrollTo(0,0)});grid()}
@@ -716,7 +716,16 @@ addEventListener('keydown',e=>{if(!$('detail').classList.contains('on'))return;i
 addEventListener('hashchange',route);
 addEventListener('resize',()=>{if($('detail').classList.contains('on')){track.scrollLeft=0;mark();placeAll()}});
 // check which projects have a cover photo BEFORE building the grid, so empty slots never leave gaps or break the row pattern
-Promise.all(P.map(p=>probe(p,1).then(f=>{p._ok=!!f;p._cover=f&&f.u}))).then(()=>{P=P.filter(p=>p._ok);setFilter('All');route()});
+const V=typeof PHOTO_VERSION==='undefined'?1:PHOTO_VERSION;
+// homepage tiles use the small projects/<folder>/thumb.jpg when it exists (made by optimize_photos.py); otherwise the full photo 1
+const cover=async p=>{
+ // on the real website: ask the server only IF the file exists (HEAD request, nothing is downloaded), so the grid appears at once
+ if(/^https?:/.test(location.protocol)){
+  const ok=u=>fetch(u,{method:'HEAD'}).then(r=>r.ok,()=>false);
+  for(const n of ['thumb','1'])for(const t of(n==='thumb'?['jpg']:TYPES)){const u=`projects/${p.folder}/${n}.${t}?v=${V}`;if(await ok(u))return{u}}
+  return null}
+ return new Promise(res=>{const im=new Image(),u=`projects/${p.folder}/thumb.jpg?v=${V}`;im.onload=()=>res({u});im.onerror=()=>probe(p,1).then(res);im.src=u})};
+Promise.all(P.map(p=>cover(p).then(f=>{p._ok=!!f;p._cover=f&&f.u}))).then(()=>{P=P.filter(p=>p._ok);setFilter('All');route()});
 </script>
 </body>
 </html>
